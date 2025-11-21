@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@tidbcloud/kysely": "^0.0.4",
+    "@tidbcloud/serverless": "^0.2.0",
+    "kysely": "^0.28.8",
     "next": "16.0.3",
     "react": "19.2.0",
     "react-dom": "19.2.0"
