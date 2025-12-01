@@ -4,7 +4,7 @@ Extra context and instructions for AI coding agents working in this repository.
 
 ## Project Overview
 
-Next.js 16 template using TiDB Cloud Serverless (MySQL-compatible) with Kysely as a type-safe SQL query builder. The app uses the App Router with React Server Components by default, styled with Tailwind CSS and shadcn/ui components.
+Next.js 16 template using TiDB Cloud Serverless (MySQL-compatible) with Kysely as a type-safe SQL query builder and mysql2 as the underlying driver. The app uses the App Router with React Server Components by default, styled with Tailwind CSS and shadcn/ui components.
 
 ## Setup
 
@@ -43,7 +43,7 @@ src/
 └── lib/              # Utilities and shared logic
     ├── db/           # Database layer
     │   ├── index.ts  # Re-exports db instance and DB type
-    │   ├── db.ts     # Kysely instance with TiDBServerlessDialect
+    │   ├── db.ts     # Kysely instance with MysqlDialect (using mysql2)
     │   └── schema.d.ts # DB type definition (regenerate when schema changes)
     └── utils.ts      # cn() utility for Tailwind class merging
 
@@ -51,6 +51,27 @@ public/               # Static assets (images, fonts)
 ```
 
 ## Database Workflow
+
+### Database connection
+
+The project uses `mysql2` driver with Kysely's `MysqlDialect` to connect to TiDB Cloud Serverless. The connection is configured in `src/lib/db/db.ts` with TLS 1.2+ required for secure connections.
+
+Connection configuration:
+```typescript
+import { createPool } from 'mysql2';
+import { Kysely, MysqlDialect } from 'kysely';
+
+const db = new Kysely({
+  dialect: new MysqlDialect({
+    pool: createPool({
+      uri: process.env.DATABASE_URL!,
+      ssl: {
+        minVersion: 'TLSv1.2',
+      }
+    })
+  }),
+});
+```
 
 ### Importing the database
 
