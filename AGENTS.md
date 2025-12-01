@@ -181,19 +181,6 @@ When adding tests (Vitest, Jest, Playwright):
   const mockDb: Kysely<DB> = // ... create mock
   ```
 
-## Commit Guidelines
-
-Follow existing commit style:
-- Use imperative mood: "add feature", "fix bug", "update docs"
-- Keep subject under 72 characters
-- Examples from history: `first commit`, `add kysely codebase`, `add shadcn`
-
-Separate logical changes:
-- Schema changes → one commit
-- API/database layer → one commit
-- UI changes → one commit
-
-This makes reviewing and reverting easier.
 
 ## Pull Request Checklist
 
