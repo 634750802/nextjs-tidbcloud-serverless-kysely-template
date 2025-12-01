@@ -1,9 +1,14 @@
-import { TiDBServerlessDialect } from '@tidbcloud/kysely';
-import { Kysely } from 'kysely';
+import { createPool } from 'mysql2';
+import { Kysely, MysqlDialect } from 'kysely';
 
 const db = new Kysely({
-  dialect: new TiDBServerlessDialect({
-    url: process.env.DATABASE_URL!,
+  dialect: new MysqlDialect({
+    pool: createPool({
+      uri: process.env.DATABASE_URL!,
+      ssl: {
+        minVersion: 'TLSv1.2',
+      }
+    })
   }),
 });
 
